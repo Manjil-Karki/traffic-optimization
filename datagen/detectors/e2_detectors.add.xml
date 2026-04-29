@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additionals>
+    <laneAreaDetector id="e2_koteshwor_mm101917_0_0" lane="--101917#0_0" pos="0.93" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_koteshwor_mm101917_0_1" lane="--101917#0_1" pos="0.93" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_koteshwor_mm101917_0_2" lane="--101917#0_2" pos="0.93" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_koteshwor_mm101917_0_3" lane="--101917#0_3" pos="0.93" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_koteshwor_mm101938_0_0" lane="--101938#0_0" pos="128.64" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_koteshwor_mm101938_0_1" lane="--101938#0_1" pos="128.64" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_koteshwor_mm101938_0_2" lane="--101938#0_2" pos="128.64" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_koteshwor_m101918_1_0" lane="-101918#1_0" pos="253.14" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_koteshwor_m101918_1_1" lane="-101918#1_1" pos="253.14" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_koteshwor_m101918_1_2" lane="-101918#1_2" pos="253.14" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_tinkune_mm101918_0_0" lane="--101918#0_0" pos="39.63" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_tinkune_mm101918_0_1" lane="--101918#0_1" pos="39.63" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_tinkune_mm101918_0_2" lane="--101918#0_2" pos="39.63" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_tinkune_mm101944_0" lane="--101944_0" pos="148.37" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_tinkune_mm101944_1" lane="--101944_1" pos="148.37" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_tinkune_m101923_0" lane="-101923_0" pos="0.50" length="94.85" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_tinkune_m101923_1" lane="-101923_1" pos="0.50" length="94.85" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_jadibuti_mm101920_0" lane="--101920_0" pos="92.56" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_jadibuti_mm101920_1" lane="--101920_1" pos="92.56" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_jadibuti_mm101920_2" lane="--101920_2" pos="92.56" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_jadibuti_m101938_1_0" lane="-101938#1_0" pos="121.30" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_jadibuti_m101938_1_1" lane="-101938#1_1" pos="121.30" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+    <laneAreaDetector id="e2_jadibuti_m101938_1_2" lane="-101938#1_2" pos="121.30" length="150.00" freq="60" file="../output/e2_output.xml" friendlyPos="true"/>
+</additionals>

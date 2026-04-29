@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Base SUMO config — used for sumo-gui visualisation.
+     For data collection, simulate.py builds the cmd dynamically via TraCI.
+     Edit <route-files> to switch scenarios:
+       morning_peak  → routes/morning_peak.rou.xml
+       midday        → routes/midday.rou.xml
+       evening_peak  → routes/evening_peak.rou.xml
+-->
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="network/koteshwor.net.xml"/>
+        <route-files value="routes/morning_peak.rou.xml"/>
+        <additional-files value="detectors/e2_detectors.add.xml"/>
+    </input>
+
+    <time>
+        <begin value="0"/>
+        <end value="7200"/>
+        <step-length value="1"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="300"/>
+        <collision.action value="warn"/>
+        <no-warnings value="true"/>
+    </processing>
+
+    <output>
+        <summary-output value="output/summary.xml"/>
+        <tripinfo-output value="output/tripinfo.xml"/>
+    </output>
+
+</configuration>

@@ -1,0 +1,269 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osm version='0.6' generator='JOSM'>
+  <node id='-102100' action='modify' visible='true' lat='27.67715265968' lon='85.34902474854' />
+  <node id='-102105' action='modify' visible='true' lat='27.68191618372' lon='85.34670851463' />
+  <node id='-102139' action='modify' visible='true' lat='27.67495895341' lon='85.34840851244' />
+  <node id='-102140' action='modify' visible='true' lat='27.67522941796' lon='85.34906331463'>
+    <tag k='name' v='koteshwor' />
+  </node>
+  <node id='-102143' action='modify' visible='true' lat='27.67240806361' lon='85.34960653541' />
+  <node id='-102144' action='modify' visible='true' lat='27.67402096553' lon='85.34700232635'>
+    <tag k='direction' v='230' />
+    <tag k='highway' v='speed_camera' />
+    <tag k='maxspeed' v='50' />
+  </node>
+  <node id='-102152' action='modify' visible='true' lat='27.68300551848' lon='85.34947051463' />
+  <node id='-102157' action='modify' visible='true' lat='27.67176580135' lon='85.35164234221' />
+  <node id='-102170' action='modify' visible='true' lat='27.67308328498' lon='85.34912283541' />
+  <node id='-102175' action='modify' visible='true' lat='27.67310620268' lon='85.35221771463' />
+  <node id='-102178' action='modify' visible='true' lat='27.68136896626' lon='85.35626771463'>
+    <tag k='description' v='Also known as Saraswoti Nagar Bus Stop' />
+    <tag k='name' v='Chhapro Chok' />
+    <tag k='public_transport' v='stop_position' />
+  </node>
+  <node id='-102203' action='modify' visible='true' lat='27.68019017858' lon='85.34842307671'>
+    <tag k='highway' v='traffic_signals' />
+  </node>
+  <node id='-102206' action='modify' visible='true' lat='27.6825549041' lon='85.35712861463' />
+  <node id='-102232' action='modify' visible='true' lat='27.68189378301' lon='85.34896201463' />
+  <node id='-102243' action='modify' visible='true' lat='27.67320250575' lon='85.34921011463' />
+  <node id='-102244' action='modify' visible='true' lat='27.67383322587' lon='85.35239801463' />
+  <node id='-102249' action='modify' visible='true' lat='27.68165277532' lon='85.34714231463' />
+  <node id='-102262' action='modify' visible='true' lat='27.67391312841' lon='85.34899331463' />
+  <node id='-102267' action='modify' visible='true' lat='27.67537921044' lon='85.34903304413'>
+    <tag k='highway' v='traffic_signals' />
+  </node>
+  <node id='-102288' action='modify' visible='true' lat='27.67286952844' lon='85.34524992635' />
+  <node id='-102313' action='modify' visible='true' lat='27.67249688324' lon='85.34975341463' />
+  <node id='-102316' action='modify' visible='true' lat='27.68562670212' lon='85.35979671463'>
+    <tag k='name' v='Pepsi Cola Chowk' />
+    <tag k='public_transport' v='stop_position' />
+  </node>
+  <node id='-102319' action='modify' visible='true' lat='27.67328294176' lon='85.34587612635'>
+    <tag k='direction' v='225' />
+    <tag k='highway' v='speed_camera' />
+    <tag k='maxspeed' v='50' />
+  </node>
+  <node id='-102339' action='modify' visible='true' lat='27.67174418012' lon='85.35216169319'>
+    <tag k='highway' v='traffic_signals' />
+    <tag k='traffic_signals:direction' v='both' />
+  </node>
+  <node id='-102344' action='modify' visible='true' lat='27.67204844492' lon='85.35032992475' />
+  <node id='-102355' action='modify' visible='true' lat='27.68382204453' lon='85.34994801463'>
+    <tag k='bus' v='yes' />
+    <tag k='name' v='Gairigaun Stop' />
+    <tag k='public_transport' v='stop_position' />
+  </node>
+  <node id='-102356' action='modify' visible='true' lat='27.68124516231' lon='85.34760391463' />
+  <node id='-102369' action='modify' visible='true' lat='27.67167215694' lon='85.35312481463' />
+  <node id='-102378' action='modify' visible='true' lat='27.67367940385' lon='85.34888823541' />
+  <node id='-102391' action='modify' visible='true' lat='27.68078234755' lon='85.34877411463' />
+  <node id='-102622' action='modify' visible='true' lat='27.67520796937' lon='85.34874966775' />
+  <node id='-102926' action='modify' visible='true' lat='27.6749902638' lon='85.34864220659' />
+  <node id='-102951' action='modify' visible='true' lat='27.6749342987' lon='85.34876227669' />
+  <node id='-103095' action='modify' visible='true' lat='27.6790829562' lon='85.34864239729' />
+  <way id='-101917' action='modify' visible='true'>
+    <nd ref='-102267' />
+    <nd ref='-102622' />
+    <nd ref='-102139' />
+    <nd ref='-102144' />
+    <nd ref='-102319' />
+    <nd ref='-102288' />
+    <tag k='bicycle' v='yes' />
+    <tag k='cycleway' v='no' />
+    <tag k='highway' v='primary' />
+    <tag k='int_name' v='Ring Road' />
+    <tag k='int_ref' v='AH42' />
+    <tag k='lanes' v='8' />
+    <tag k='lanes:backward' v='4' />
+    <tag k='lanes:forward' v='4' />
+    <tag k='name' v='Kathmandu Ringroad' />
+    <tag k='name:ne' v='काठमाडाैँ चक्रपथ' />
+    <tag k='ref' v='NH39' />
+    <tag k='route' v='Kalanki-Lagankhel' />
+    <tag k='source' v='Bing' />
+    <tag k='surface' v='paved' />
+    <tag k='watch:80n' v='Katmandu' />
+    <tag k='width' v='30' />
+  </way>
+  <way id='-101918' action='modify' visible='true'>
+    <nd ref='-102339' />
+    <nd ref='-102157' />
+    <nd ref='-102344' />
+    <nd ref='-102313' />
+    <nd ref='-102243' />
+    <nd ref='-102262' />
+    <nd ref='-102267' />
+    <tag k='bicycle' v='yes' />
+    <tag k='cycleway' v='lane' />
+    <tag k='designation' v='Highway' />
+    <tag k='foot' v='no' />
+    <tag k='highway' v='primary' />
+    <tag k='horse' v='no' />
+    <tag k='int_ref' v='AH42' />
+    <tag k='lanes' v='6' />
+    <tag k='lanes:backward' v='3' />
+    <tag k='lanes:forward' v='3' />
+    <tag k='maxspeed' v='60' />
+    <tag k='name' v='Araniko Highway' />
+    <tag k='name:ne' v='अरनिको राजमार्ग' />
+    <tag k='ref' v='NH34' />
+    <tag k='ref:old' v='NH39' />
+    <tag k='source' v='Self' />
+    <tag k='surface' v='asphalt' />
+    <tag k='width' v='18' />
+  </way>
+  <way id='-101920' action='modify' visible='true'>
+    <nd ref='-102203' />
+    <nd ref='-102356' />
+    <nd ref='-102249' />
+    <nd ref='-102105' />
+    <tag k='highway' v='primary' />
+    <tag k='lanes' v='6' />
+    <tag k='lanes:backward' v='3' />
+    <tag k='lanes:forward' v='3' />
+    <tag k='name' v='मदन भण्डारी पथ' />
+    <tag k='name:en' v='Madan Bhandari Path' />
+    <tag k='name:ne' v='मदन भण्डारी पथ' />
+    <tag k='oneway' v='yes' />
+    <tag k='ref' v='NH34' />
+    <tag k='ref:old' v='H03' />
+    <tag k='surface' v='asphalt' />
+    <tag k='width' v='18' />
+  </way>
+  <way id='-101922' action='modify' visible='true'>
+    <nd ref='-102344' />
+    <nd ref='-102143' />
+    <nd ref='-102170' />
+    <nd ref='-102378' />
+    <nd ref='-102951' />
+    <nd ref='-102926' />
+    <nd ref='-102139' />
+    <tag k='highway' v='primary' />
+    <tag k='lanes' v='2' />
+    <tag k='oneway' v='yes' />
+    <tag k='width' v='7' />
+  </way>
+  <way id='-101923' action='modify' visible='true'>
+    <nd ref='-102369' />
+    <nd ref='-102339' />
+    <tag k='bicycle' v='yes' />
+    <tag k='cycleway' v='lane' />
+    <tag k='designation' v='Highway' />
+    <tag k='foot' v='no' />
+    <tag k='highway' v='primary' />
+    <tag k='horse' v='no' />
+    <tag k='int_ref' v='AH42' />
+    <tag k='lanes' v='4' />
+    <tag k='lanes:backward' v='2' />
+    <tag k='lanes:forward' v='2' />
+    <tag k='maxspeed' v='60' />
+    <tag k='name' v='Araniko Highway' />
+    <tag k='ref' v='NH34' />
+    <tag k='ref:old' v='H03' />
+    <tag k='sidewalk' v='left' />
+    <tag k='source' v='Self' />
+    <tag k='surface' v='asphalt' />
+    <tag k='width' v='14' />
+  </way>
+  <way id='-101928' action='modify' visible='true'>
+    <nd ref='-102355' />
+    <nd ref='-102152' />
+    <nd ref='-102232' />
+    <nd ref='-102391' />
+    <tag k='bicycle' v='yes' />
+    <tag k='cycleway' v='no' />
+    <tag k='highway' v='primary' />
+    <tag k='int_name' v='Ring Road' />
+    <tag k='lanes' v='4' />
+    <tag k='lanes:backward' v='2' />
+    <tag k='lanes:forward' v='2' />
+    <tag k='lit' v='yes' />
+    <tag k='name' v='Kathmandu Ringroad' />
+    <tag k='name:ne' v='काठमाडाैँ चक्रपथ' />
+    <tag k='oneway' v='no' />
+    <tag k='ref' v='NH39' />
+    <tag k='route' v='Kalanki-Lagankhel' />
+    <tag k='source' v='Bing' />
+    <tag k='surface' v='paved' />
+    <tag k='watch:80n' v='Katmandu' />
+    <tag k='width' v='14' />
+  </way>
+  <way id='-101933' action='modify' visible='true'>
+    <nd ref='-102391' />
+    <nd ref='-103095' />
+    <tag k='alt_name' v='Araniko Highway' />
+    <tag k='highway' v='primary' />
+    <tag k='int_name' v='Ring Road' />
+    <tag k='lanes' v='2' />
+    <tag k='lit' v='yes' />
+    <tag k='maxspeed' v='40' />
+    <tag k='name' v='Kathmandu Ringroad' />
+    <tag k='name:ne' v='काठमाडाैँ चक्रपथ' />
+    <tag k='oneway' v='yes' />
+    <tag k='ref' v='NH39' />
+    <tag k='source' v='Bing' />
+    <tag k='surface' v='paved' />
+    <tag k='watch:80n' v='Katmandu' />
+    <tag k='width' v='4' />
+  </way>
+  <way id='-101938' action='modify' visible='true'>
+    <nd ref='-102267' />
+    <nd ref='-102100' />
+    <nd ref='-103095' />
+    <nd ref='-102203' />
+    <tag k='alt_name' v='Araniko Highway' />
+    <tag k='bicycle' v='yes' />
+    <tag k='cycleway' v='no' />
+    <tag k='foot' v='designated' />
+    <tag k='highway' v='primary' />
+    <tag k='int_name' v='Ring Road' />
+    <tag k='lanes' v='6' />
+    <tag k='lanes:backward' v='3' />
+    <tag k='lanes:forward' v='3' />
+    <tag k='maxspeed' v='40' />
+    <tag k='name' v='Kathmandu Ringroad' />
+    <tag k='name:ne' v='काठमाडाैँ चक्रपथ' />
+    <tag k='ref' v='NH39' />
+    <tag k='ref:old' v='NH34;NH39' />
+    <tag k='route' v='Kalanki-Lagankhel' />
+    <tag k='sidewalk' v='left' />
+    <tag k='source' v='Bing' />
+    <tag k='surface' v='asphalt' />
+    <tag k='watch:80n' v='Katmandu' />
+    <tag k='width' v='18' />
+  </way>
+  <way id='-101943' action='modify' visible='true'>
+    <nd ref='-102203' />
+    <nd ref='-102391' />
+    <tag k='bicycle' v='yes' />
+    <tag k='cycleway' v='no' />
+    <tag k='highway' v='primary' />
+    <tag k='int_name' v='Ring Road' />
+    <tag k='lanes' v='2' />
+    <tag k='name' v='Kathmandu Ringroad' />
+    <tag k='name:ne' v='काठमाडाैँ चक्रपथ' />
+    <tag k='oneway' v='yes' />
+    <tag k='ref' v='NH39' />
+    <tag k='route' v='Kalanki-Lagankhel' />
+    <tag k='source' v='Bing' />
+    <tag k='surface' v='paved' />
+    <tag k='watch:80n' v='Katmandu' />
+    <tag k='width' v='9' />
+  </way>
+  <way id='-101944' action='modify' visible='true'>
+    <nd ref='-102339' />
+    <nd ref='-102175' />
+    <nd ref='-102244' />
+    <nd ref='-102178' />
+    <nd ref='-102206' />
+    <nd ref='-102316' />
+    <tag k='highway' v='primary' />
+    <tag k='lanes' v='4' />
+    <tag k='lanes:backward' v='2' />
+    <tag k='lanes:forward' v='2' />
+    <tag k='ref' v='F86' />
+    <tag k='surface' v='asphalt' />
+    <tag k='width' v='14' />
+  </way>
+</osm>

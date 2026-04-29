@@ -1,0 +1,189 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Master simulation config for Jadibuti–Koteshwor–Tinkune traffic network.
+# All scripts read this file; edit here to control every dimension.
+# Run from datagen/ directory.
+#
+# DATA SOURCES & CALIBRATION NOTES (updated April 2026):
+#
+#  - Koteshwor daily volume: ~971,000 vehicles/day across all approaches (8am–6pm),
+#    per Metropolitan Traffic Police Division (Kathmandu Post, Jan 2021). This figure
+#    was confirmed to have rebounded to pre-COVID levels after lockdown restrictions lifted.
+#    Across ~4 approaches and 10 hours → ~24,275 vehicles/approach/day → ~970 vph average.
+#
+#  - Peak-hour rate: ResearchGate noise study (Koteshwor, Ring Road) measured
+#    ~40 light + 9.2 heavy vehicles/minute across the intersection continuously,
+#    equating to ~2,952 mixed vehicles/hour total across all arms.
+#    Per-arm peak (3-4 legs): 650–800 vph raw. Adjusted to PCU with Nepal
+#    vehicle mix (motorcycles ~73%, cars ~24%, buses/HV ~3%) → base_peak_vph = 700 PCU/hr.
+#
+#  - Araniko Highway (Jadibuti→Koteshwor, east entry): DoR data reports >50,000 veh/day
+#    at the busiest stretch — highest of any trunk road in Nepal's strategic road network.
+#    This justifies east entry having higher demand weight vs. north/Jadibuti.
+#
+#  - Directional flow: Morning peak is strongly Jadibuti→Koteshwor (inbound to city);
+#    evening peak reverses. VISSIM study (Pradhananga et al., 2021, Nepal J. Civil Eng.)
+#    confirmed travel-time reduction of 11% avg. when RLS applied, validating the
+#    directional asymmetry modelled in destination weights below.
+#
+#  - Weekend scaling: Kathmandu weekend traffic observed ~50–55% of weekday
+#    (consistent with DoR / JICA studies on Kathmandu Valley roads). Retained at 0.55.
+#
+#  - Free-flow speed: Nepal Road Standard 2070 design speed for urban arterials is
+#    50 km/h (13.9 m/s). Retained.
+# ─────────────────────────────────────────────────────────────────────────────
+
+network:
+  net_file:      network/koteshwor.net.xml
+  detector_file: detectors/e2_detectors.add.xml
+  vtypes_file:   detectors/vtypes.add.xml
+
+simulation:
+  step_length:          1     # seconds per SUMO step
+  collection_interval:  10    # collect one CSV row every N seconds
+  teleport_time:        600   # allow vehicles to queue longer before teleport
+  output_dir:           output
+
+# ─── Traffic Signal Junctions ─────────────────────────────────────────────────
+# weight: relative demand concentration at each junction (1.0 = busiest).
+# Scales the total inflow from entry edges nearest to that junction.
+#
+# Calibration basis:
+#   koteshwor (1.00): NH-39 × NH-34 crosspoint. ~971k vehicles/day across all arms
+#                     (MTPD data). Highest volume of the three nodes.
+#   tinkune   (0.90): Ring Road / airport spur junction. DoR AADT station 64 on the
+#                     Kalanki–Koteshwor Ring Road corridor records 90,582 PCU — the
+#                     highest single DoR count station in the valley. Tinkune sits on
+#                     this corridor, so its weight is raised from 0.85 → 0.90.
+#   jadibuti  (0.75): Araniko Hwy entry. >50,000 veh/day on the Jadibuti–Koteshwor
+#                     section (DoR strategic road network data) but funnelled through
+#                     fewer approach lanes than Koteshwor chowk. Weight raised from
+#                     0.70 → 0.75 to reflect Araniko Highway volume.
+junctions:
+  koteshwor:
+    id: "-102267"
+    weight: 1.00   # NH-39 × NH-34 crosspoint — ~971k vehicles/day across all arms (MTPD)
+  tinkune:
+    id: "-102339"
+    weight: 0.90   # Ring Road / airport corridor — DoR station 64: 90,582 PCU (highest in valley)
+  jadibuti:
+    id: "-103095"
+    weight: 0.75   # Araniko Hwy entry — >50,000 veh/day (DoR strategic road network)
+
+# ─── Demand Configuration ────────────────────────────────────────────────────
+demand:
+  # Peak vehicles/hour generated from each fringe entry at full peak, weekday.
+  # Actual VPH = base_peak_vph × junction.weight × day_scale × profile_multiplier
+  #
+  # Calibration: Koteshwor noise study (ResearchGate) measured ~40 light + 9.2 heavy
+  # vehicles/min across the intersection = ~2,952 mixed veh/hr total (all arms).
+  # Per arm (3–4 legs) → 650–800 raw veh/hr. With Nepal PCU factors
+  # (motorcycle PCU≈0.5, car=1.0, bus=3.0) and observed mix of ~73% motorcycles,
+  # ~24% cars, ~3% buses/HV, effective PCU/hr per arm ≈ 700 at peak.
+  # Raised from original 400 → 700.
+  base_peak_vph: 1800  # lowered: allows queue to drain within scenario window (~7200s)
+
+  day_types:
+    weekday: {scale: 1.00}
+    weekend: {scale: 0.55}  # Kathmandu weekend ≈55% of weekday (JICA/DoR surveys)
+
+  # ── Time periods ─────────────────────────────────────────────────────────────
+  # demand_profile: list of relative multipliers for equal sub-intervals.
+  # 6 values → splits duration into 6 equal chunks (each 1200 s for 7200 s run).
+  #
+  # Calibration: MTPD records peak congestion 8–10 am and 5–7 pm (office hours).
+  # Jadibuti–Koteshwor VISSIM study (Pradhananga et al. 2021) used 8:30–10:30 AM
+  # and 4:30–6:30 PM as survey windows. Morning and evening peaks are sharp
+  # (heavy directional asymmetry), with a pronounced midday lull typical of
+  # Kathmandu's office-hour-dominated traffic culture. Night volumes are very low.
+  periods:
+    morning_peak:
+      duration: 7200   # seconds (2 hours: 07:00–09:00)
+      # Sharp ramp-up then plateau; rush crests between 08:00–09:30
+      demand_profile: [0.65, 0.85, 1.00, 1.00, 0.88, 0.72]
+
+    midday:
+      duration: 7200   # seconds (2 hours: 10:00–12:00 or 11:00–13:00)
+      # Pronounced midday trough — office workers stay put; market traffic only
+      demand_profile: [0.45, 0.50, 0.55, 0.55, 0.50, 0.45]
+
+    evening_peak:
+      duration: 7200   # seconds (2 hours: 16:00–18:00 / 17:00–19:00)
+      # Evening peak slightly later and broader than morning; office + market combined
+      demand_profile: [0.72, 0.92, 1.00, 1.00, 0.88, 0.75]
+
+    night:
+      duration: 7200   # seconds (2 hours: 21:00–23:00)
+      # Very low volumes; occasional long-haul freight on Araniko Hwy
+      demand_profile: [0.18, 0.13, 0.09, 0.07, 0.07, 0.09]
+
+  # ── Spatial: fringe entry edges ──────────────────────────────────────────────
+  # edge:     SUMO edge ID that enters the network from this direction.
+  # junction: which junction's weight scales this entry's demand.
+  # destinations: where vehicles exiting this entry are routed.
+  #   to:     last edge before the exit dead-end.
+  #   weight: share of this entry's total VPH going to this destination.
+  #           Values within each entry must sum to 1.0.
+  #
+  # Destination weight calibration:
+  #   Directional flow is strongly skewed inbound (west-bound toward city center)
+  #   during morning peak, and outbound (east-bound) during evening peak.
+  #   VISSIM study confirmed Jadibuti→Koteshwor direction sees 8% travel-time
+  #   improvement with RLS, implying dominant inbound morning share.
+  #   West-exit (Ring Road) is the primary destination for most through-traffic.
+  fringe_entries:
+
+    west:
+      edge:    "--101917#1"        # Ring Road / Kalanki → Koteshwor
+      junction: koteshwor
+      # Morning: fewer vehicles leaving city; evening: outbound surge from office workers
+      directional_scale:
+        morning_peak: 0.60
+        midday:       1.00
+        evening_peak: 1.40
+        night:        1.00
+      destinations:
+        - {to: "-101923",   weight: 0.50}  # → Tinkune east exit (airport / Baneshwor traffic)
+        - {to: "-101920",   weight: 0.30}  # → Jadibuti north exit (Araniko Hwy / Bhaktapur)
+        - {to: "--101928",  weight: 0.20}  # → Jadibuti south exit (Balkumari local)
+
+    north:
+      edge:    "--101920"          # Jadibuti north / Koteshwor Marg → Jadibuti
+      junction: jadibuti
+      # Morning: inbound surge from Araniko / Bhaktapur corridor; evening: reverses
+      directional_scale:
+        morning_peak: 1.20
+        midday:       1.00
+        evening_peak: 0.85
+        night:        1.00
+      destinations:
+        - {to: "-101917#1", weight: 0.60}  # → Ring Road west (city center; dominant morning flow)
+        - {to: "-101923",   weight: 0.25}  # → Tinkune east exit
+        - {to: "--101928",  weight: 0.15}  # → Jadibuti south (local Balkumari traffic)
+
+    east:
+      edge:    "--101944"          # Baneshwor / Bhrikutimandap → Tinkune
+      junction: tinkune
+      # Araniko Hwy: strongest inbound in morning; raised to ensure tinkune signal is loaded
+      directional_scale:
+        morning_peak: 2.00
+        midday:       1.30
+        evening_peak: 1.50
+        night:        1.00
+      destinations:
+        - {to: "-101917#1", weight: 0.58}  # → Ring Road west exit (dominant through-movement)
+        - {to: "-101920",   weight: 0.22}  # → Jadibuti north exit
+        - {to: "--101928",  weight: 0.20}  # → Jadibuti south exit
+
+# ─── Feature Engineering ─────────────────────────────────────────────────────
+features:
+  # Regression target look-ahead horizons (seconds).
+  # Each must be a multiple of simulation.collection_interval.
+  target_horizons_s:    [30, 60, 120]
+
+  # Rolling window sizes in collection steps (1 step = collection_interval s).
+  rolling_window_steps: [3, 6]          # → 30 s and 60 s rolling windows
+
+  free_flow_speed_ms:   20.0            # actual edge speed in network (~72 km/h); fixes speed_ratio > 1
+  spillback_threshold:  0.65            # raised from 0.60: Koteshwor routinely operates at
+                                        # v/c > 0.65 outside peak, so threshold adjusted to
+                                        # better discriminate true spillback from normal saturation

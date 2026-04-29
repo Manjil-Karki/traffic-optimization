@@ -1,0 +1,9 @@
+.*/
+output/
+
+routes/
+
+plots/
+models/
+
+__pycache__/
